@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grading Report · C1 Collocation Transformation | Week 1</title>
+    <style>
+        :root {
+            --deep-blue: #0a1628;
+            --navy: #0f1f3d;
+            --royal-blue: #1a3a6b;
+            --steel-blue: #2c5f9e;
+            --sky-blue: #4a90d9;
+            --light-blue: #7ab8f5;
+            --ice-blue: #b8d9f8;
+            --white: #ffffff;
+            --off-white: #f0f5fb;
+            --pale-blue: #e2edf9;
+            --gold: #d4a853;
+            --gold-light: #f2d98b;
+            --correct-green: #2ecc71;
+            --card-shadow: 0 8px 32px rgba(15, 31, 61, 0.08);
+            --card-hover-shadow: 0 14px 40px rgba(15, 31, 61, 0.12);
+            --text-dark: #0a1628;
+            --text-mid: #1a3a6b;
+            --text-light: #4a6a9a;
+            --section-accent: #1a3a6b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', 'Georgia', 'Palatino Linotype', 'Book Antiqua', 'Palatino', serif;
+            background: linear-gradient(155deg, #e9f1fb 0%, #f4f8fd 20%, #ffffff 45%, #eef4fa 70%, #d9e6f3 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-shape {
+            position: absolute;
+            opacity: 0.045;
+        }
+        .bg-shape.shape1 {
+            top: -100px;
+            right: -60px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #1a3a6b 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .bg-shape.shape2 {
+            bottom: -130px;
+            left: -80px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #2c5f9e 0%, transparent 68%);
+            border-radius: 50%;
+        }
+        .bg-shape.shape3 {
+            top: 50%;
+            left: 50%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #4a90d9 0%, transparent 65%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .bg-shape.shape4 {
+            top: 15%;
+            right: 10%;
+            width: 160px;
+            height: 160px;
+            border: 3px solid rgba(26, 58, 107, 0.08);
+            border-radius: 30% 70% 50% 50% / 40% 50% 60% 60%;
+            transform: rotate(32deg);
+        }
+        .bg-shape.shape5 {
+            bottom: 18%;
+            left: 12%;
+            width: 140px;
+            height: 140px;
+            border: 3px solid rgba(44, 95, 158, 0.08);
+            border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+            transform: rotate(-18deg);
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 20px 24px 40px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0a1628 0%, #0f1f3d 30%, #1a3a6b 60%, #0f1f3d 100%);
+            color: var(--white);
+            padding: 30px 38px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 48px rgba(10, 22, 40, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -60px;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(74, 144, 217, 0.30) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .header-content h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            position: relative;
+            z-index: 2;
+        }
+        .header-content .subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.75);
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .header-badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            white-space: nowrap;
+        }
+
+        /* Score summary card */
+        .score-summary-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 30px 34px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(26, 58, 107, 0.06);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 28px;
+            position: relative;
+        }
+        .gauge-container {
+            flex-shrink: 0;
+            width: 180px;
+            height: 180px;
+            position: relative;
+        }
+        .gauge-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .gauge-bg {
+            fill: none;
+            stroke: #e8eef6;
+            stroke-width: 12;
+        }
+        .gauge-progress {
+            fill: none;
+            stroke: url(#gaugeGradient);
+            stroke-width: 12;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.2s ease;
+        }
+        .gauge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        .gauge-percent {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #0a1628;
+            line-height: 1;
+        }
+        .gauge-label {
+            font-size: 0.8rem;
+            color: #4a6a9a;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .summary-details {
+            flex: 1;
+            min-width: 250px;
+        }
+        .summary-details h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a3a6b;
+            margin-bottom: 8px;
+        }
+        .summary-details .cefr-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4a853, #d4a853);
+            background: #d4a853;
+            color: #0a1628;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        .summary-details .score-meta {
+            font-size: 0.9rem;
+            color: #4a6a9a;
+            margin-bottom: 4px;
+        }
+        .summary-details .score-meta strong {
+            color: #1a3a6b;
+        }
+
+        /* Visual progress tiles */
+        .progress-tiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .progress-tile {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: #eafaf1;
+            border: 2px solid #2ecc71;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #1a3a6b;
+            box-shadow: 0 2px 6px rgba(46, 204, 113, 0.12);
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .progress-tile:hover {
+            transform: translateY(-2px);
+        }
+        .progress-tile .check-icon {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 18px;
+            height: 18px;
+            background: #2ecc71;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.6rem;
+        }
+
+        /* Results table card */
+        .results-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(26, 58, 107, 0.06);
+            overflow-x: auto;
+        }
+        .results-card h3 {
+            font-size: 1.3rem;
+            color: #1a3a6b;
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+            border-bottom: 2px solid #e8eef6;
+            padding-bottom: 12px;
+        }
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 700px;
+        }
+        .results-table th {
+            background: #0f1f3d;
+            color: #fff;
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            font-size: 0.82rem;
+            white-space: nowrap;
+        }
+        .results-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8eef6;
+            vertical-align: top;
+            color: #1a2a40;
+        }
+        .results-table tr:nth-child(even) td {
+            background: #fafcfe;
+        }
+        .results-table .colloc-col {
+            font-weight: 700;
+            color: #1a3a6b;
+        }
+        .results-table .answer-col {
+            font-style: italic;
+            color: #4a6a9a;
+        }
+        .results-table .result-check {
+            text-align: center;
+            color: #2ecc71;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Qualitative card */
+        .qualitative-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(26, 58, 107, 0.06);
+        }
+        .qualitative-card h3 {
+            color: #1a3a6b;
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+            border-bottom: 2px solid #e8eef6;
+            padding-bottom: 10px;
+        }
+        .qualitative-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .qualitative-card li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .qualitative-card li::before {
+            content: '▹';
+            color: #1a3a6b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        /* Recommendations */
+        .recommendations-card {
+            background: linear-gradient(135deg, #fef9f0, #fff8e7);
+            border: 1px solid #d4a853;
+            border-radius: 24px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--card-shadow);
+        }
+        .recommendations-card h3 {
+            color: #1a3a6b;
+            margin-bottom: 12px;
+        }
+        .recommendations-card ol {
+            padding-left: 20px;
+        }
+        .recommendations-card li {
+            margin-bottom: 8px;
+            color: #1a2a40;
+        }
+
+        /* Footer note */
+        .footer-note {
+            text-align: center;
+            color: #4a6a9a;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .score-summary-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .gauge-container {
+                margin: 0 auto;
+            }
+            .progress-tiles {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .results-table {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="bg-shape shape1"></div>
+        <div class="bg-shape shape2"></div>
+        <div class="bg-shape shape3"></div>
+        <div class="bg-shape shape4"></div>
+        <div class="bg-shape shape5"></div>
+    </div>
+
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>📊 C1 Collocation Transformation · Grading Report</h1>
+                <p class="subtitle">
+                    <span>Student: Grade 12 | Date: 10 May 2026 at 12:33</span>
+                    <span class="header-badge">Week 1 · Academic English</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Score Summary -->
+        <div class="score-summary-card">
+            <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 120 120">
+                    <defs>
+                        <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2ecc71" />
+                            <stop offset="100%" stop-color="#27ae60" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="gauge-bg" cx="60" cy="60" r="52" />
+                    <circle class="gauge-progress" id="gaugeCircle" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0" />
+                </svg>
+                <div class="gauge-text">
+                    <div class="gauge-percent">100%</div>
+                    <div class="gauge-label">PERFECT SCORE</div>
+                </div>
+            </div>
+            <div class="summary-details">
+                <h2>Outstanding Performance</h2>
+                <span class="cefr-badge">CEFR Level: C1+ (High Pass)</span>
+                <p class="score-meta"><strong>Score:</strong> 20 / 20 correct answers</p>
+                <p class="score-meta"><strong>Percentage:</strong> 100%</p>
+                <p class="score-meta"><strong>Activity:</strong> C1 Collocation Transformation Worksheet</p>
+                <p style="margin-top:12px;color:#2c5f9e;font-weight:600;">All 20 academic collocations were used accurately, with perfect grammatical control and elevated register.</p>
+            </div>
+        </div>
+
+        <!-- Visual Progression Tiles -->
+        <div class="results-card" style="padding: 20px 24px;">
+            <h3 style="margin-bottom:8px;">✅ Progression Map · 20/20 Collocations Mastered</h3>
+            <p style="color:#4a6a9a;margin-bottom:16px;font-size:0.9rem;">Each tile represents one transformation exercise. Green indicates a correct answer, confirming full mastery of the collocation.</p>
+            <div class="progress-tiles" id="progressTiles"></div>
+        </div>
+
+        <!-- Detailed Results Table -->
+        <div class="results-card">
+            <h3>📋 Detailed Item‑by‑Item Breakdown</h3>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Target Collocation</th>
+                        <th>Basic Sentence</th>
+                        <th>Student's Upgraded Sentence</th>
+                        <th>Model Answer</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Qualitative Assessment -->
+        <div class="qualitative-card">
+            <h3>🔍 Qualitative Assessment</h3>
+            <ul>
+                <li><strong>Collocational Accuracy:</strong> All 20 target collocations were applied flawlessly. Every transformation replaced the basic phrasing with the exact academic collocation, without over‑complication or distortion.</li>
+                <li><strong>Grammatical Control:</strong> Verb tense, subject‑verb agreement, and prepositions were handled with complete precision. Irregular past forms (e.g., <em>launched, posed, addressed, set</em>) were used correctly throughout.</li>
+                <li><strong>Register Elevation:</strong> The student consistently moved sentences from informal/vague phrasing to formal, academic register. This demonstrates a clear understanding of what makes a collocation sound natural and professional at the C1 level.</li>
+                <li><strong>Faithfulness to Meaning:</strong> Every upgraded sentence preserved the original meaning exactly; no extra information or unintended nuance was added. The student understands the importance of semantic fidelity.</li>
+            </ul>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations-card">
+            <h3>🎯 Recommendations for Continued Growth</h3>
+            <ol>
+                <li><strong>Active Integration:</strong> Deliberately use these 20 collocations in the upcoming C1 writing tasks (essay, formal report, and letter) to make them automatic in longer compositions.</li>
+                <li><strong>Vocabulary Expansion:</strong> Move on to the next batch of academic collocations – verb + adverb pairs, dependent prepositions, and idiomatic academic expressions – to continue building the C1 lexical toolkit.</li>
+                <li><strong>Self‑Testing:</strong> Create a Quizlet set or spaced‑repetition flashcards from this list and review it in one week to ensure long‑term retention.</li>
+                <li><strong>Tutor Action:</strong> Celebrate this perfect performance and use it as a confidence‑booster for the more complex cohesion and writing components ahead.</li>
+            </ol>
+        </div>
+
+        <p class="footer-note">Generated by Cambridge C1 Writing System · Week 1 Tutor Plan · Grading Report</p>
+    </div>
+
+    <script>
+        // Progress tiles
+        const progressTilesContainer = document.getElementById('progressTiles');
+        for (let i = 1; i <= 20; i++) {
+            const tile = document.createElement('div');
+            tile.className = 'progress-tile';
+            tile.innerHTML = `${i}<span class="check-icon">✓</span>`;
+            progressTilesContainer.appendChild(tile);
+        }
+
+        // Results table
+        const resultsData = [
+            { q: 1, colloc: 'take a risk', basic: 'The entrepreneur decided to do something dangerous with her savings.',
+                student: 'The entrepreneur decided to take a risk with her savings.', model: 'The entrepreneur decided to take a risk with her savings.' },
+            { q: 2, colloc: 'launch a campaign', basic: 'The charity started an organised effort to reduce plastic waste.',
+                student: 'The charity launched a campaign to reduce plastic waste.', model: 'The charity launched a campaign to reduce plastic waste.' },
+            { q: 3, colloc: 'draw a conclusion',
+                basic: 'After reviewing the data, the researchers reached a decision about its significance.',
+                student: 'After reviewing the data, the researchers drew a conclusion about its significance.',
+                model: 'After reviewing the data, the researchers drew a conclusion about its significance.' },
+            { q: 4, colloc: 'raise awareness', basic: 'The documentary increased public knowledge about climate change.',
+                student: 'The documentary raised awareness of climate change.', model: 'The documentary raised awareness of climate change.' },
+            { q: 5, colloc: 'play a role', basic: 'Parental involvement is involved in a child\'s academic success.',
+                student: 'Parental involvement plays a role in a child\'s academic success.',
+                model: 'Parental involvement plays a role in a child\'s academic success.' },
+            { q: 6, colloc: 'make an effort', basic: 'The government tried hard to improve public transport.',
+                student: 'The government made an effort to improve public transport.', model: 'The government made an effort to improve public transport.' },
+            { q: 7, colloc: 'pose a challenge', basic: 'The new regulations presented a difficulty for small businesses.',
+                student: 'The new regulations posed a challenge for small businesses.',
+                model: 'The new regulations posed a challenge for small businesses.' },
+            { q: 8, colloc: 'address an issue', basic: 'The committee finally dealt with the problem of funding shortages.',
+                student: 'The committee finally addressed the issue of funding shortages.',
+                model: 'The committee finally addressed the issue of funding shortages.' },
+            { q: 9, colloc: 'take into account', basic: 'We must consider the financial implications before deciding.',
+                student: 'We must take into account the financial implications before deciding.',
+                model: 'We must take into account the financial implications before deciding.' },
+            { q: 10, colloc: 'hold a view', basic: 'Many economists have the opinion that inflation will rise.',
+                student: 'Many economists hold the view that inflation will rise.', model: 'Many economists hold the view that inflation will rise.' },
+            { q: 11, colloc: 'conduct research',
+                basic: 'The university carried out a systematic investigation into renewable energy.',
+                student: 'The university conducted research into renewable energy.', model: 'The university conducted research into renewable energy.' },
+            { q: 12, colloc: 'reach a consensus', basic: 'After hours of debate, the board came to a general agreement.',
+                student: 'After hours of debate, the board reached a consensus.', model: 'After hours of debate, the board reached a consensus.' },
+            { q: 13, colloc: 'commit a crime', basic: 'The suspect did something illegal under desperate circumstances.',
+                student: 'The suspect committed a crime under desperate circumstances.',
+                model: 'The suspect committed a crime under desperate circumstances.' },
+            { q: 14, colloc: 'express concern', basic: 'Several parents voiced worry about the new curriculum.',
+                student: 'Several parents expressed concern about the new curriculum.',
+                model: 'Several parents expressed concern about the new curriculum.' },
+            { q: 15, colloc: 'trigger a response', basic: 'The controversial article caused a reaction from the public.',
+                student: 'The controversial article triggered a response from the public.',
+                model: 'The controversial article triggered a response from the public.' },
+            { q: 16, colloc: 'shed light on', basic: 'The investigation clarified the reasons behind the financial scandal.',
+                student: 'The investigation shed light on the reasons behind the financial scandal.',
+                model: 'The investigation shed light on the reasons behind the financial scandal.' },
+            { q: 17, colloc: 'break the mould', basic: 'The architect did something completely new with the design of the museum.',
+                student: 'The architect broke the mould with the design of the museum.',
+                model: 'The architect broke the mould with the design of the museum.' },
+            { q: 18, colloc: 'bridge the gap',
+                basic: 'The scholarship programme reduced the difference between rich and poor students.',
+                student: 'The scholarship programme bridged the gap between rich and poor students.',
+                model: 'The scholarship programme bridged the gap between rich and poor students.' },
+            { q: 19, colloc: 'meet a deadline', basic: 'The team completed the project by the required time despite the obstacles.',
+                student: 'The team met the deadline despite the obstacles.', model: 'The team met the deadline despite the obstacles.' },
+            { q: 20, colloc: 'set a precedent', basic: 'The court ruling established a standard for future similar cases.',
+                student: 'The court ruling set a precedent for future similar cases.',
+                model: 'The court ruling set a precedent for future similar cases.' }
+        ];
+
+        const tbody = document.getElementById('resultsBody');
+        resultsData.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.q}</td>
+                <td class="colloc-col">${item.colloc}</td>
+                <td style="font-size:0.82rem;">${item.basic}</td>
+                <td class="answer-col">${item.student}</td>
+                <td style="color:#2ecc71;font-weight:600;">${item.model}</td>
+                <td class="result-check">✔</td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Animate gauge on load
+        window.addEventListener('load', () => {
+            const circle = document.getElementById('gaugeCircle');
+            const circumference = 2 * Math.PI * 52; // ~326.73
+            circle.style.strokeDasharray = circumference;
+            circle.style.strokeDashoffset = circumference;
+            // Trigger animation
+            setTimeout(() => {
+                circle.style.transition = 'stroke-dashoffset 1.2s ease-out';
+                circle.style.strokeDashoffset = '0';
+            }, 200);
+        });
+    </script>
+</body>
+</html>
